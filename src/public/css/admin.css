@@ -1,0 +1,31 @@
+.search-area {
+    display: flex;
+    gap: 0.5rem;
+    justify-content: center;
+    margin-bottom: 1rem;
+}
+
+.admin-table {
+    width: 90%;
+    margin: 0 auto;
+    border-collapse: collapse;
+}
+
+.admin-table th {
+    background: #b89c87;
+    color: white;
+    padding: 0.6rem;
+}
+
+.admin-table td {
+    background: #fff;
+    padding: 0.6rem;
+    text-align: center;
+}
+
+.btn-detail {
+    padding: 0.3rem 1rem;
+    border: 1px solid #b89c87;
+    background: #fff;
+    cursor: pointer;
+}

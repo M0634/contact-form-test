@@ -1,0 +1,98 @@
+.auth-header {
+    display: flex;
+    align-items: center;
+    /* 縦中央 */
+    justify-content: center;
+    /* 基本は中央寄せ */
+    position: relative;
+    /* ロゴを中央に絶対配置するため */
+    height: 60px;
+    padding: 0 20px;
+    background-color: #fff;
+}
+
+/* ロゴを画面中央に固定 */
+.site-logo {
+    position: absolute;
+    left: 50%;
+    top: 30%;
+    transform: translateX(-50%);
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+/* ログインボタンは右端 */
+.auth-header .header-right {
+    position: absolute;
+    right: 20px;
+    top: 5px;
+}
+
+.auth-header .btn-login {
+    text-decoration: none;
+    padding: 8px 16px;
+    background-color: #7b6d65;
+    color: #fff;
+    border-radius: 4px;
+    transition: background-color 0.3s ease;
+
+}
+
+.auth-header .btn-login:hover {
+    background-color: #6a5e57;
+}
+
+/* フォームコンテナ */
+.auth-container {
+    max-width: 400px;
+    margin: 50px auto;
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.page-title {
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 1.8rem;
+}
+
+/* フォーム */
+.register-form label {
+    display: block;
+    margin-bottom: 15px;
+    font-size: 0.95rem;
+    color: #333;
+}
+
+.register-form input {
+    width: 100%;
+    padding: 8px 10px;
+    margin-top: 5px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+.register-form .btn-submit {
+    width: 100%;
+    background-color: #7b6d65;
+    color: #fff;
+    padding: 10px;
+    border: none;
+    font-size: 1rem;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.register-form .btn-submit:hover {
+    background-color: #6a5e57;
+}
+
+.error {
+    color: red;
+    font-size: 0.85rem;
+    margin-top: 3px;
+}

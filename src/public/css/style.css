@@ -1,0 +1,33 @@
+.auth-header {
+    padding: 1rem;
+    border-bottom: 1px solid #ddd;
+    display: flex;
+    justify-content: center;
+    /* ロゴを中央に寄せる */
+    align-items: center;
+    position: relative;
+    /* 右端のログインボタン配置用 */
+}
+
+/* ロゴ */
+.auth-header .site-logo {
+    font-size: 1.5rem;
+    color: #5b4436;
+}
+
+/* ログインボタン */
+.auth-header .header-right .btn-login {
+    position: absolute;
+    right: 1rem;
+    /* ヘッダーの右端に固定 */
+    padding: 6px 12px;
+    background-color: #7b6d65;
+    color: #ffffff;
+    text-decoration: none;
+    border-radius: 4px;
+    transition: background-color 0.3s ease;
+}
+
+.auth-header .header-right .btn-login:hover {
+    background-color: #6a5e57;
+}
