@@ -3,9 +3,9 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
-use App\Models\User; // Userモデルを忘れずにインポート
+use App\Models\User;
 use Illuminate\Support\Facades\Hash;
+use App\Http\Requests\RegisterRequest;
 
 class RegisterController extends Controller
 {
@@ -15,24 +15,20 @@ class RegisterController extends Controller
         return view('auth.register'); // resources/views/auth/register.blade.php
     }
 
-    // 登録処理
-    public function register(Request $request)
+    // 登録処理（RegisterRequestでバリデーション）
+    public function register(RegisterRequest $request)
     {
-        // バリデーション
-        $request->validate([
-            'name' => 'required|string|max:255',
-            'email' => 'required|email|unique:users,email',
-            'password' => 'required|string|min:8|confirmed',
-        ]);
+        // バリデーション済みデータを取得
+        $validated = $request->validated();
 
         // ユーザー作成
         User::create([
-            'name' => $request->name,
-            'email' => $request->email,
-            'password' => Hash::make($request->password),
+            'name' => $validated['name'],
+            'email' => $validated['email'],
+            'password' => Hash::make($validated['password']),
         ]);
 
         // 登録後にログイン画面へリダイレクト
-        return redirect()->route('login');
+        return redirect()->route('login')->with('success', '登録が完了しました。ログインしてください。');
     }
 }

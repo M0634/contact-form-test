@@ -4,10 +4,9 @@
     <meta charset="UTF-8">
     <title>@yield('title', 'FashionablyLate')</title>
     <link rel="stylesheet" href="{{ asset('css/style.css') }}">
-    @stack('styles')
     <link rel="stylesheet" href="{{ asset('css/auth.css') }}">
+    @stack('styles')
 </head>
-
 <body>
     {{-- ヘッダー --}}
     <header class="auth-header">
@@ -23,6 +22,11 @@
     <main class="content">
         <div class="auth-container">
             <h2 class="page-title">Register</h2>
+
+            {{-- 成功メッセージ --}}
+            @if(session('success'))
+                <p class="success">{{ session('success') }}</p>
+            @endif
 
             <form class="register-form" method="POST" action="{{ route('register') }}">
                 @csrf

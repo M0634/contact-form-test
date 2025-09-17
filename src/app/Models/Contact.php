@@ -1,5 +1,4 @@
 <?php
-
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -17,7 +16,13 @@ class Contact extends Model
         'phone',
         'address',
         'building',
-        'inquiry_type',
+        'category_id',
         'inquiry_content',
     ];
+
+    public function category()
+    {
+        return $this->belongsTo(Category::class, 'category_id');
+    }
 }
+

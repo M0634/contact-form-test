@@ -37,7 +37,7 @@
         </tr>
         <tr>
             <th>お問い合わせの種類</th>
-            <td>{{ $inputs['inquiry_type'] ?? '' }}</td>
+            <td>{{ $inputs['category_name'] ?? '' }}</td>
         </tr>
         <tr>
             <th>お問い合わせ内容</th>
