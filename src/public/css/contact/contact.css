@@ -1,3 +1,7 @@
+body {
+    font-family: 'Playfair Display', serif;
+}
+
 .confirm-table {
     width: 80%;
     margin: 0 auto;
@@ -20,13 +24,9 @@
 .btn-area {
     text-align: center;
     margin-top: 2rem;
-
-    /* 横並びにする */
     display: flex;
     justify-content: center;
-    /* 中央揃え */
     gap: 1rem;
-    /* ボタン間の余白 */
 }
 
 .btn-submit,

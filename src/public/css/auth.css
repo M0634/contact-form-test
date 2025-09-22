@@ -1,8 +1,8 @@
 /* 共通ボディ設定 */
 body {
-    font-family: "Hiragino Sans", "Noto Sans JP", sans-serif;
-    background: #f9f6f4;
-    color: #5b4436;
+    font-family: 'Playfair Display', serif;
+    background: hsl(27, 30%, 93%);
+    color: #887F73;
     margin: 0;
     padding: 0;
 }
@@ -21,25 +21,31 @@ body {
 .site-logo {
     position: absolute;
     left: 50%;
-    top: 50%;
+    top: 25%;
     transform: translate(-50%, -50%);
     font-size: 1.5rem;
-    color: #5b4436;
+    color: #887F73;
+    font-weight: lighter;
 }
 
-/* ヘッダー右のボタン */
+
+
 .header-right {
-    background-color: #fffafa;
-    border: 1px solid #7b6d65;
+    background-color: #F3F6F6;
+    border: 1px solid #EBE6E5;
     padding: 6px 16px;
     font-size: 14px;
     border-radius: 4px;
-    display: inline-block;
+    display: flex;
+    justify-content: center;
+    align-items: center;
     transition: all 0.3s ease;
+    width: 50px;
+    color: #F2EDE7;
 }
 
 .header-right a {
-    color: #5b4436;
+    color: #c7822e;
     text-decoration: none;
 }
 
@@ -56,38 +62,55 @@ body {
     text-align: center;
     margin: 2rem 0;
     font-size: 1.8rem;
-    font-weight: bold;
+    font-weight: lighter;
 }
 
 /* フォームコンテナ */
 .auth-container {
-    max-width: 400px;
+    max-width: 500px;
+    height: 500px;
     margin: 50px auto;
     background-color: #fff;
-    padding: 30px 25px;
+    padding: 50px 40px;
     border-radius: 8px;
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
 }
 
-/* フォーム共通 */
+
 .register-form label,
 .login-form label {
     display: flex;
     flex-direction: column;
+    align-items: center;
     margin-bottom: 18px;
     font-size: 0.95rem;
-    color: #333;
+    color: #887F73;
+    text-align: left;
+    width: 100%;
 }
 
+.register-form label span,
+.login-form label span {
+    padding-left: 90px;
+    display: inline-block;
+    font-weight: bold;
+}
+
+/* input共通 */
 .register-form input,
 .login-form input {
-    width: 100%;
+    width: 90%;
+    max-width: 320px;
     padding: 10px 12px;
-    margin-top: 8px;
+    margin-top: 6px;
     border: 1px solid #ccc;
     border-radius: 6px;
     box-sizing: border-box;
     font-size: 0.95rem;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+    background-color: #F5F5F5;
 }
 
 .register-form input:focus,
@@ -127,6 +150,9 @@ body {
     color: red;
     font-size: 0.85rem;
     margin-top: 4px;
+    margin-bottom: 16px;
+    min-height: 18px;
+    margin-left: 6rem;
 }
 
 /* 成功メッセージ */
@@ -137,19 +163,17 @@ body {
 }
 
 label {
-    display: flex;
     flex-direction: column;
-    /* 縦並びに変更 */
     margin-top: 1rem;
-    margin-bottom: 1rem;
-    /* 下に少し余白 */
+    margin-bottom: 5rem;
+    display: block;
+    margin-bottom: 8px;
     font-size: 0.95rem;
     color: #333;
 }
 
 label input {
     margin-top: 0.5rem;
-    /* ラベルと入力欄の間隔 */
     padding: 10px 12px;
     border: 1px solid #ccc;
     border-radius: 6px;
@@ -169,9 +193,7 @@ label input {
     cursor: pointer;
     transition: background-color 0.3s ease, transform 0.1s;
     margin: 10px auto 0 auto;
-    /* 上マージン10px、左右中央寄せ */
     display: block;
-    /* 中央寄せのためブロック要素に */
 }
 
 .login-form .btn-submit:hover {
@@ -181,4 +203,18 @@ label input {
 
 .login-form .btn-submit:active {
     transform: translateY(0);
+}
+
+.register-form .btn-submit {
+    width: 200px;
+    display: block;
+    margin: 0 auto;
+}
+
+.form-label-text {
+    display: inline-block;
+        width: 120px;
+        text-align: left;
+        position: relative;
+        left: -140px;
 }

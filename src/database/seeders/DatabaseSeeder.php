@@ -13,6 +13,11 @@ class DatabaseSeeder extends Seeder
      */
     public function run()
     {
-        // \App\Models\User::factory(10)->create();
+            // カテゴリーを先に作成
+    $this->call(CategoriesTableSeeder::class);
+
+    // Contactのダミーデータを35件作成
+    \App\Models\Contact::factory(35)->create();
+
     }
 }

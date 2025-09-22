@@ -11,7 +11,7 @@ use App\Http\Controllers\Auth\RegisterController;
 | Web Routes
 |--------------------------------------------------------------------------
 |
-| ここにアプリケーションのルートを定義します。
+| アプリケーションのルートを定義します。
 |
 */
 
@@ -24,8 +24,8 @@ Route::get('/', [ContactController::class, 'index'])->name('contact.index');
 // お問い合わせ関連
 //
 Route::prefix('contact')->group(function () {
-    Route::get('/', [ContactController::class, 'index'])->name('contact.index');        // 入力画面
-    Route::post('/confirm', [ContactController::class, 'confirm'])->name('contact.confirm');  // 確認画面
+    Route::get('/', [ContactController::class, 'index'])->name('contact.index');            // 入力画面
+    Route::post('/confirm', [ContactController::class, 'confirm'])->name('contact.confirm'); // 確認画面
     Route::post('/send', [ContactController::class, 'send'])->name('contact.send');         // DB保存 & サンクスへ
     Route::get('/thanks', [ContactController::class, 'thanks'])->name('contact.thanks');    // サンクスページ
 });
@@ -33,7 +33,13 @@ Route::prefix('contact')->group(function () {
 //
 // 管理画面
 //
-Route::get('/admin', [AdminController::class, 'index'])->name('admin.index');
+Route::prefix('admin')->group(function () {
+    Route::get('/', [AdminController::class, 'index'])->name('admin.index');      // 管理画面一覧
+    Route::get('/export', [AdminController::class, 'export'])->name('admin.export'); // CSVエクスポート
+    Route::delete('/{id}', [AdminController::class, 'destroy'])->name('admin.destroy'); // 削除
+});
+Route::get('/admin/export', [App\Http\Controllers\AdminController::class, 'export'])->name('admin.export');
+
 
 //
 // 認証関連
@@ -50,12 +56,6 @@ Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
 Route::get('/register', [RegisterController::class, 'showRegistrationForm'])->name('register');
 Route::post('/register', [RegisterController::class, 'register']);
 
-Route::get('/admin', [App\Http\Controllers\AdminController::class, 'index']);
-
-Route::prefix('admin')->group(function () {
-    Route::get('/', [AdminController::class, 'index'])->name('admin.index');
-    Route::get('/export', [AdminController::class, 'export'])->name('admin.export');
-    Route::delete('/{id}', [AdminController::class, 'destroy'])->name('admin.destroy');
-});
-Route::delete('/admin/{id}', [AdminController::class, 'destroy'])->name('admin.destroy');
-
+Route::get('/contact', [ContactController::class, 'index'])->name('contact.index');       // 入力フォーム表示
+Route::post('/contact/confirm', [ContactController::class, 'confirm'])->name('contact.confirm'); // 確認ページ
+Route::post('/contact/send', [ContactController::class, 'send'])->name('contact.send');   // データ送信

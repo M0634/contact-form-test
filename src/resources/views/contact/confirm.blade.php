@@ -15,7 +15,7 @@
         </tr>
         <tr>
             <th>性別</th>
-            <td>{{ $inputs['gender'] ?? '' }}</td>
+            <td>{{ $inputs['gender_label'] ?? '' }}</td>
         </tr>
         <tr>
             <th>メールアドレス</th>

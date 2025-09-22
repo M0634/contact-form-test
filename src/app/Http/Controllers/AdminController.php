@@ -13,29 +13,31 @@ class AdminController extends Controller
     {
         $query = Contact::with('category');
 
-        // 名前検索（姓・名・フルネーム）
-        if ($request->filled('name')) {
-            $name = $request->input('name');
-            $query->where(function($q) use ($name) {
-                $q->where('first_name', 'like', "%{$name}%")
-                  ->orWhere('last_name', 'like', "%{$name}%")
-                  ->orWhereRaw("CONCAT(last_name, ' ', first_name) LIKE ?", ["%{$name}%"]);
+        // キーワード検索（名前・メール部分一致）
+        if ($request->filled('keyword')) {
+            $keyword = $request->keyword;
+            $query->where(function($q) use ($keyword) {
+                $q->where('first_name', 'like', "%{$keyword}%")
+                  ->orWhere('last_name', 'like', "%{$keyword}%")
+                  ->orWhere('email', 'like', "%{$keyword}%")
+                  ->orWhereRaw("CONCAT(last_name, ' ', first_name) LIKE ?", ["%{$keyword}%"]);
             });
         }
 
-        // メール検索
-        if ($request->filled('email')) {
-            $query->where('email', 'like', "%{$request->email}%");
-        }
-
-        // 性別検索（DBは1/2/3）
-        if ($request->filled('gender') && in_array($request->gender, ['1','2','3'])) {
-            $query->where('gender', $request->gender);
+        // 性別検索（DBは1/2/3、全てなら検索なし）
+        if ($request->filled('gender') && $request->gender !== '全て') {
+            $genderMap = ['男性' => 1, '女性' => 2, 'その他' => 3];
+            $gender = $genderMap[$request->gender] ?? null;
+            if ($gender) {
+                $query->where('gender', $gender);
+            }
         }
 
         // お問い合わせ種類検索
-        if ($request->filled('category')) {
-            $query->where('category_id', $request->category);
+        if ($request->filled('type')) {
+            $query->whereHas('category', function($q) use ($request) {
+                $q->where('content', $request->type);
+            });
         }
 
         // 日付検索
@@ -57,23 +59,34 @@ class AdminController extends Controller
     {
         $query = Contact::with('category');
 
-        if ($request->filled('name')) {
-            $name = $request->input('name');
-            $query->where(function($q) use ($name) {
-                $q->where('first_name', 'like', "%{$name}%")
-                  ->orWhere('last_name', 'like', "%{$name}%")
-                  ->orWhereRaw("CONCAT(last_name, ' ', first_name) LIKE ?", ["%{$name}%"]);
+        // キーワード検索
+        if ($request->filled('keyword')) {
+            $keyword = $request->keyword;
+            $query->where(function($q) use ($keyword) {
+                $q->where('first_name', 'like', "%{$keyword}%")
+                  ->orWhere('last_name', 'like', "%{$keyword}%")
+                  ->orWhere('email', 'like', "%{$keyword}%")
+                  ->orWhereRaw("CONCAT(last_name, ' ', first_name) LIKE ?", ["%{$keyword}%"]);
             });
         }
-        if ($request->filled('email')) {
-            $query->where('email', 'like', "%{$request->email}%");
+
+        // 性別検索
+        if ($request->filled('gender') && $request->gender !== '全て') {
+            $genderMap = ['男性' => 1, '女性' => 2, 'その他' => 3];
+            $gender = $genderMap[$request->gender] ?? null;
+            if ($gender) {
+                $query->where('gender', $gender);
+            }
         }
-        if ($request->filled('gender') && in_array($request->gender, ['1','2','3'])) {
-            $query->where('gender', $request->gender);
+
+        // お問い合わせ種類
+        if ($request->filled('type')) {
+            $query->whereHas('category', function($q) use ($request) {
+                $q->where('content', $request->type);
+            });
         }
-        if ($request->filled('category')) {
-            $query->where('category_id', $request->category);
-        }
+
+        // 日付
         if ($request->filled('date')) {
             $query->whereDate('created_at', $request->date);
         }

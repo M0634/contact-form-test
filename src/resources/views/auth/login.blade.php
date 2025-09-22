@@ -5,6 +5,10 @@
     <title>Login - FashionablyLate</title>
     <link rel="stylesheet" href="{{ asset('css/style.css') }}">
     <link rel="stylesheet" href="{{ asset('css/auth.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+
 </head>
 <body>
     {{-- ヘッダー --}}
@@ -32,17 +36,17 @@
                 @csrf
 
                 {{-- メールアドレス --}}
-                <label for="email">
-                    メールアドレス
-                    <input type="email" id="email" name="email" placeholder="例: test@example.com" value="{{ old('email') }}">
+                <label for="email" class="form-label">
+                    <span class="form-label-text">メールアドレス</span>
+                    <input type="text" id="email" name="email" placeholder="例: test@example.com" value="{{ old('email') }}">
                 </label>
                 @error('email')
                     <p class="error">{{ $message }}</p>
                 @enderror
 
                 {{-- パスワード --}}
-                <label for="password">
-                    パスワード
+                <label for="password" class="form-label">
+                    <span class="form-label-text">パスワード</span>
                     <input type="password" id="password" name="password" placeholder="例: password123">
                 </label>
                 @error('password')

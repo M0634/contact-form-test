@@ -1,169 +1,190 @@
-/* 管理画面用CSS */
-
-/* 全体 */
-.page-title {
-    text-align: center;
-    margin: 30px 0 20px;
-    font-size: 24px;
-    font-weight: bold;
-    color: #5c4033;
+body {
+    font-family: 'Playfair Display', serif;
 }
 
-/* ログアウトボタン */
+/* 全体 */
+.site-title {
+    text-align: center;
+    margin-bottom: 5px;
+    color: #887F73;
+}
+
+.page-title {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #887F73;
+}
+
+/* ログアウト */
 .logout-form {
-    position: absolute;
-    top: 15px;
-    right: 20px;
+    position: fixed;
+    top: 30px;
+    right: 40px;
+    z-index: 1000;
 }
 
 .btn-logout {
-    background: none;
-    border: 1px solid #c0a898;
-    padding: 5px 12px;
-    font-size: 13px;
-    color: #8c756a;
+    display: block;
+    border: none;
+    color: #B7A89B;
     border-radius: 4px;
     cursor: pointer;
+    height: 30px;
+    width: 90px;
+    font-size: 1rem;
 }
 
 .btn-logout:hover {
-    background: #f3ebe7;
+    background-color: #B7A89B;
+    color: #fff;
+    transition: all 0.2s ease;
 }
 
-/* 検索エリア */
-.search-area {
+.center-wrapper {
+    width: 80%;
+    margin: 0 auto;
+    box-sizing: border-box;
+}
+
+.search-form {
+    width: 80%;
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: 10px;
+    margin: 0 auto 20px;
     justify-content: center;
-    margin-bottom: 20px;
 }
 
-.search-area input,
-.search-area select {
-    padding: 6px 8px;
-    border: 1px solid #ddd;
+.search-form input[type="text"],
+.search-form select,
+.search-form input[type="date"] {
+    flex: 1;
+    min-width: 120px;
+    padding: 8px;
+    box-sizing: border-box;
+    border: 1px solid #ccc;
     border-radius: 4px;
-    font-size: 14px;
-    min-width: 150px;
 }
 
-.search-area .btn-search,
-.search-area .btn-reset {
-    padding: 6px 16px;
+.search-form .btn,
+.search-form .reset-btn {
+    padding: 8px 16px;
+    border-radius: 4px;
+}
+
+.search-btn {
+    background: #8d7761;
+    color: #fff;
     border: none;
-    border-radius: 4px;
-    cursor: pointer;
-    font-size: 14px;
 }
 
-.btn-search {
-    background: #7a6652;
+.reset-btn {
+    background: #b8a89b;
     color: #fff;
+    border: none;
 }
 
-.btn-search:hover {
-    background: #5c4033;
+
+/* エクスポート + ページネーション全体 */
+.export-pagination-wrapper {
+    width: 80%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 0 auto 20px;
 }
 
-.btn-reset {
-    background: #d1c0b0;
-    color: #fff;
-}
-
-.btn-reset:hover {
-    background: #b39c8c;
-}
-
-/* エクスポート */
-.export-area {
-    margin: 10px 0 20px;
+/* 左側（エクスポートボタン） */
+.export-pagination-wrapper .left {
+    flex: 1;
     text-align: left;
 }
 
-.btn-export {
-    background: #f0e8e3;
-    border: 1px solid #c0a898;
-    padding: 6px 16px;
+/* 右側（ページネーション） */
+.export-pagination-wrapper .right {
+    flex: 1;
+    text-align: right;
+}
+
+/* エクスポートボタン */
+.export-btn {
+    display: inline-block;
+    background: #f7f3f0;
+    border: 1px solid #ccc;
+    color: #5a4634;
+    padding: 6px 14px;
     border-radius: 4px;
     cursor: pointer;
-    font-size: 14px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: background 0.2s;
 }
 
-.btn-export:hover {
-    background: #e2d6ce;
+.export-btn:hover {
+    background: #e0d9ce;
 }
 
-/* テーブル */
+/* データ一覧テーブル */
 .admin-table {
-    width: 100%;
+    width: 80%;
+    margin: 0 auto;
     border-collapse: collapse;
-    margin: 0 auto 20px;
-    font-size: 14px;
+    margin-bottom: 40px;
 }
 
 .admin-table th {
-    background: #8c756a;
+    background: #8d7761;
     color: #fff;
     padding: 10px;
-    text-align: left;
 }
 
 .admin-table td {
     padding: 10px;
-    border-bottom: 1px solid #e6e6e6;
-}
-
-.admin-table tr:hover {
-    background: #f9f5f3;
+    border-bottom: 1px solid #ccc;
+    text-align: center;
 }
 
 .btn-detail {
-    background: none;
-    border: 1px solid #d1c0b0;
-    padding: 4px 10px;
-    border-radius: 4px;
+    padding: 5px 10px;
+    border: 1px solid #ccc;
+    background: #f7f3f0;
     cursor: pointer;
-    font-size: 13px;
-    color: #7a6652;
 }
 
-.btn-detail:hover {
-    background: #f3ebe7;
-}
-
-/* ページネーション */
-.pagination-area {
-    display: flex;
-    justify-content: center;
-    margin: 20px 0;
-}
-
-.pagination-area .pagination {
-    display: flex;
+/* ページネーションカスタム */
+.pagination {
     list-style: none;
-    gap: 5px;
+    display: inline-flex;
+    gap: 6px;
+    padding: 0;
+    margin: 0;
 }
 
-.pagination-area .pagination li {
+.pagination li {
     display: inline-block;
 }
 
-.pagination-area .pagination a,
-.pagination-area .pagination span {
-    display: inline-block;
+.pagination li a,
+.pagination li span {
+    display: block;
     padding: 6px 12px;
-    border: 1px solid #ddd;
+    border: 1px solid #ccc;
     border-radius: 4px;
-    color: #7a6652;
+    color: #5a4634;
     text-decoration: none;
-    font-size: 14px;
+    background: #fff;
 }
 
-.pagination-area .pagination .active span {
-    background: #7a6652;
+.pagination li.active span {
+    background: #8d7761;
     color: #fff;
-    border-color: #7a6652;
+    border-color: #8d7761;
+}
+
+.pagination li.disabled span {
+    color: #aaa;
+    border-color: #eee;
+    background: #f7f7f7;
 }
 
 /* モーダル */
@@ -171,22 +192,19 @@
     display: none;
     position: fixed;
     z-index: 1000;
-    padding-top: 60px;
     left: 0;
     top: 0;
     width: 100%;
     height: 100%;
-    overflow: auto;
     background-color: rgba(0, 0, 0, 0.4);
 }
 
 .modal-content {
     background: #fff;
-    margin: auto;
+    margin: 10% auto;
     padding: 20px;
-    border: 1px solid #888;
-    width: 60%;
-    border-radius: 8px;
+    border-radius: 6px;
+    width: 50%;
 }
 
 .modal-content table {
@@ -194,97 +212,34 @@
     border-collapse: collapse;
 }
 
-.modal-content th,
-.modal-content td {
-    padding: 8px;
-    border-bottom: 1px solid #ddd;
+.modal-content th {
     text-align: left;
+    width: 30%;
+    padding: 6px;
+    background: #f7f3f0;
+}
+
+.modal-content td {
+    padding: 6px;
+    border-bottom: 1px solid #eee;
 }
 
 .close {
     float: right;
-    font-size: 22px;
-    font-weight: bold;
+    font-size: 20px;
     cursor: pointer;
-}
-
-.close:hover {
-    color: #000;
-}
-
-.modal-actions {
-    margin-top: 20px;
-    text-align: right;
 }
 
 .btn-delete {
     background: #d9534f;
     color: #fff;
     border: none;
-    padding: 8px 16px;
+    padding: 6px 14px;
     border-radius: 4px;
     cursor: pointer;
 }
 
-.btn-delete:hover {
-    background: #c9302c;
-}
-
-/* 検索エリア */
-.search-area {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    justify-content: center;
-    margin-bottom: 20px;
-}
-
-.search-area input,
-.search-area select {
-    padding: 6px 8px;
-    border: 1px solid #ddd;
-    border-radius: 4px;
-    font-size: 14px;
-    min-width: 150px;
-}
-
-.search-area .btn-search,
-.search-area .btn-reset,
-.search-area .btn-export {
-    padding: 6px 16px;
-    border: none;
-    border-radius: 4px;
-    cursor: pointer;
-    font-size: 14px;
-}
-
-/* ボタンカラー */
-.btn-search {
-    background: #7a6652;
-    color: #fff;
-}
-
-.btn-search:hover {
-    background: #5c4033;
-}
-
-.btn-reset {
-    background: #d1c0b0;
-    color: #fff;
-    text-decoration: none;
-    display: inline-block;
-}
-
-.btn-reset:hover {
-    background: #b39c8c;
-}
-
-.btn-export {
-    background: #f0e8e3;
-    border: 1px solid #c0a898;
-    color: #5c4033;
-}
-
-.btn-export:hover {
-    background: #e2d6ce;
+.modal-actions {
+    text-align: center;
+    margin-top: 15px;
 }

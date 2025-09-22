@@ -12,35 +12,42 @@
 {{-- ログアウトボタン --}}
 <form method="POST" action="{{ route('logout') }}" class="logout-form">
     @csrf
-    <button type="submit" class="btn-logout">ログアウト</button>
+    <button type="submit" class="btn-logout">logout</button>
 </form>
 
 <h2 class="page-title">Admin</h2>
 
 {{-- 検索フォーム --}}
-<form method="GET" action="{{ route('admin.index') }}" class="search-area">
-    <input type="text" name="name" value="{{ request('name') }}" placeholder="名前">
-    <input type="text" name="email" value="{{ request('email') }}" placeholder="メールアドレス">
+<form method="GET" action="{{ route('admin.index') }}" class="search-form">
+    <input type="text" name="keyword" placeholder="名前やメールアドレスを入力してください" value="{{ request('keyword') }}">
     <select name="gender">
         <option value="">性別</option>
-        <option value="1" {{ request('gender')==='1' ? 'selected' : '' }}>男性</option>
-        <option value="2" {{ request('gender')==='2' ? 'selected' : '' }}>女性</option>
-        <option value="3" {{ request('gender')==='3' ? 'selected' : '' }}>その他</option>
+        <option value="男性" {{ request('gender')=='男性' ? 'selected' : '' }}>男性</option>
+        <option value="女性" {{ request('gender')=='女性' ? 'selected' : '' }}>女性</option>
+        <option value="その他" {{ request('gender')=='その他' ? 'selected' : '' }}>その他</option>
     </select>
-    <select name="category">
-        <option value="">お問い合わせ種類</option>
-        @foreach($categories as $cat)
-            <option value="{{ $cat->id }}" {{ request('category')==$cat->id ? 'selected' : '' }}>
-                {{ $cat->content }}
-            </option>
-        @endforeach
+    <select name="type">
+        <option value="">お問い合わせの種類</option>
+        <option value="商品のお届けについて" {{ request('type')=='商品のお届けについて' ? 'selected' : '' }}>商品のお届けについて</option>
+        <option value="商品の交換について" {{ request('type')=='商品の交換について' ? 'selected' : '' }}>商品の交換について</option>
+        <option value="商品トラブル" {{ request('type')=='商品トラブル' ? 'selected' : '' }}>商品トラブル</option>
+        <option value="ショップへのお問い合わせ" {{ request('type')=='ショップへのお問い合わせ' ? 'selected' : '' }}>ショップへのお問い合わせ</option>
+        <option value="その他" {{ request('type')=='その他' ? 'selected' : '' }}>その他</option>
     </select>
     <input type="date" name="date" value="{{ request('date') }}">
-
-    <button type="submit" class="btn-search">検索</button>
-    <a href="{{ route('admin.index') }}" class="btn-reset">リセット</a>
-    <button type="button" class="btn-export">エクスポート</button>
+    <button type="submit" class="btn search-btn">検索</button>
+    <a href="{{ route('admin.index') }}" class="btn reset-btn">リセット</a>
 </form>
+
+{{-- エクスポート + ページネーション --}}
+<div class="export-pagination-wrapper">
+    <div class="left">
+        <a href="{{ route('admin.export', request()->query()) }}" class="btn export-btn">エクスポート</a>
+    </div>
+    <div class="right">
+        {{ $contacts->onEachSide(1)->links('vendor.pagination.custom') }}
+    </div>
+</div>
 
 
 {{-- データ一覧 --}}
@@ -82,10 +89,6 @@
     </tbody>
 </table>
 
-{{-- ページネーション --}}
-<div class="pagination-area">
-    {{ $contacts->links() }}
-</div>
 
 {{-- モーダル --}}
 <div id="detail-modal" class="modal">

@@ -43,7 +43,7 @@ class ContactRequest extends FormRequest
             'first_name.required'      => '名を入力してください',
             'gender.required'          => '性別を選択してください',
             'email.required'           => 'メールアドレスを入力してください',
-            'email.email'              => 'メールアドレスは正しい形式で入力してください',
+            'email.email'              => 'メールアドレスはメール形式で入力してください',
             'phone1.required'          => '電話番号を入力してください',
             'phone2.required'          => '電話番号を入力してください',
             'phone3.required'          => '電話番号を入力してください',

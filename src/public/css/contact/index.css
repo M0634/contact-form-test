@@ -1,132 +1,146 @@
+/* ページ全体 */
 body {
-    font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
-    background-color: #f7f7f7;
-    /* 背景色 */
-    color: #333;
+    font-family: 'Playfair Display', serif;
+    background-color: #fff;
+    color: #897C6E;
     margin: 0;
 }
 
-/* フォームコンテナのスタイル */
+/* フォームの外枠 */
 .contact-form-container {
     width: 100%;
-    max-width: 800px;
+    max-width: 960px;
     margin: 60px auto;
-    /* 上下マージンで中央に配置 */
+    padding: 50px 100px;
     background-color: #fff;
-    padding: 40px 60px;
-    border-radius: 8px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    box-sizing: border-box;
 }
 
+/* タイトル */
 .form-title {
     text-align: center;
-    font-size: 2.2rem;
-    color: #555;
-    margin-bottom: 40px;
+    font-size: 2.4rem;
     font-weight: 300;
+    color: #897C6E;
+    margin-bottom: 50px;
 }
 
-/* フォームグループ（ラベルと入力欄のセット）のスタイル */
-.form-group {
-    margin-bottom: 25px;
+
+.form-group .error {
+    display: block;
+    margin-top: 6px;
+    margin-left: 0;
 }
 
 .form-group label {
-    display: block;
+    flex: 0 0 150px;
     font-size: 1rem;
-    font-weight: bold;
-    color: #666;
-    margin-bottom: 8px;
+    font-weight: 600;
+    color: #897C6E;
+    margin-top: 12px;
+    white-space: nowrap;
 }
 
-/* 必須マークのスタイル */
 .required-mark {
     color: #d9534f;
-    font-size: 1rem;
     margin-left: 4px;
+    display: inline-block;
 }
 
-/* 入力欄の共通スタイル */
+.form-group>*:not(label) {
+    flex: 1;
+}
+
+/* テキスト入力共通 */
 .form-control {
     width: 100%;
-    padding: 12px;
-    border: 1px solid #ccc;
+    padding: 12px 14px;
+    border: 1px solid #d6ccc2;
     border-radius: 4px;
     font-size: 1rem;
     box-sizing: border-box;
-    transition: border-color 0.2s ease;
+    transition: border-color 0.2s;
 }
 
 .form-control:focus {
-    border-color: #5cb85c;
+    border-color: #8c5014;
     outline: none;
-    box-shadow: 0 0 5px rgba(92, 184, 92, 0.5);
 }
 
-.form-control::placeholder {
-    color: #aaa;
-}
-
-/* 名前欄のスタイル */
+/* 名前欄 */
 .name-fields {
     display: flex;
-    gap: 15px;
+    gap: 3px;
 }
 
 .name-fields .form-control {
-    width: 50%;
+    flex: 1;
 }
 
-/* 性別欄のスタイル */
+/* 性別 */
 .gender-options {
     display: flex;
-    gap: 25px;
-    align-items: center;
+    gap: 35px;
+    padding-top: 10px;
 }
 
 .gender-options label {
-    display: flex;
-    align-items: center;
     font-weight: normal;
     font-size: 1rem;
-    margin-bottom: 0;
 }
 
 .gender-options input[type="radio"] {
-    margin-right: 8px;
+    margin-right: 6px;
     transform: scale(1.1);
 }
 
-/* 電話番号欄のスタイル */
+/* 電話番号 */
 .phone-fields {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 16px;
 }
 
 .phone-fields .phone-part {
-    width: calc(33.33% - 8px);
+    width: calc(33% - 8px);
     text-align: center;
 }
 
-/* お問い合わせ内容（テキストエリア）のスタイル */
+/* セレクトボックス */
+select.form-control {
+    background-color: #fff;
+    appearance: none;
+    padding-right: 2rem;
+}
+
+/* テキストエリア */
 textarea.form-control {
     resize: vertical;
     min-height: 120px;
 }
 
-/* 確認ボタンのスタイル */
+/* エラー表示 */
+.error {
+    color: #d93025;
+    font-size: 0.85rem;
+    margin-top: 4px;
+}
+
+/* 送信ボタン */
+.form-actions {
+    text-align: center;
+}
+
 .submit-button {
-    display: block;
-    width: 250px;
-    margin: 40px auto 0;
+    display: inline-block;
+    width: 260px;
     padding: 15px;
-    background-color: #8c5014;
+    background-color: #82756a;
     color: #fff;
-    border: none;
-    border-radius: 5px;
     font-size: 1.1rem;
     font-weight: bold;
+    border: none;
+    border-radius: 1px;
     cursor: pointer;
     transition: background-color 0.2s ease, transform 0.1s ease;
 }
@@ -136,14 +150,36 @@ textarea.form-control {
     transform: translateY(-2px);
 }
 
-/* エラーメッセージ全体 */
-.error {
-    color: #d93025;
-    /* 赤色で注意を強調 */
-    font-size: 0.9rem;
-    /* 少し小さめで見やすく */
-    margin-top: 0.3rem;
-    /* 入力欄と距離を取る */
-    margin-bottom: 0.5rem;
+.form-group {
+    display: flex;
+    align-items: center;
+    margin-bottom: 28px;
+    gap: 50px;
 }
+
+.form-group .name {
+    flex: 0 0 150px;
+}
+
+.form-group .name label {
+    margin: 0;
+    font-weight: 600;
+}
+
+.form-group .name-fields,
+.form-group input,
+.form-group select,
+.form-group textarea {
+    flex: 1;
+}
+
+.form-group .error {
+    display: block;
+    margin-top: 6px;
+    color: #d93025;
+    font-size: 0.9rem;
+}
+
+
+
 

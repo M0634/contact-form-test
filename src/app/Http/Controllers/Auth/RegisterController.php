@@ -9,13 +9,17 @@ use App\Http\Requests\RegisterRequest;
 
 class RegisterController extends Controller
 {
-    // 登録フォームを表示
+    /**
+     * 登録フォーム表示
+     */
     public function showRegistrationForm()
     {
         return view('auth.register'); // resources/views/auth/register.blade.php
     }
 
-    // 登録処理（RegisterRequestでバリデーション）
+    /**
+     * 登録処理
+     */
     public function register(RegisterRequest $request)
     {
         // バリデーション済みデータを取得
@@ -28,7 +32,8 @@ class RegisterController extends Controller
             'password' => Hash::make($validated['password']),
         ]);
 
-        // 登録後にログイン画面へリダイレクト
-        return redirect()->route('login')->with('success', '登録が完了しました。ログインしてください。');
+        // 登録後はログインページへリダイレクト
+        return redirect()->route('login')
+            ->with('success', '登録が完了しました。ログインしてください。');
     }
 }

@@ -1,9 +1,9 @@
 body {
-    font-family: "Hiragino Sans", "Noto Sans JP", sans-serif;
     background: #f9f6f4;
-    color: #5b4436;
+    color: #897C6E;
     margin: 0;
     padding: 0;
+    font-family: 'Playfair Display', serif;
 }
 
 .header {
@@ -14,7 +14,7 @@ body {
 
 .logo {
     font-size: 1.5rem;
-    color: #5b4436;
+    color: #897C6E;
 }
 
 .page-title {
